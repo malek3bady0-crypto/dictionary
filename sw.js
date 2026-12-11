@@ -1,4 +1,4 @@
-var CACHE = 'qamoos-v3';
+var CACHE = 'qamoos-v4';
 var SHELL = ['./', './index.html', './styles.css', './app.js', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', function (e) {
