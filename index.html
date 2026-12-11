@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>قاموسي — عربي وإنجليزي</title>
+<meta name="description" content="قاموس عربي إنجليزي في الاتجاهين: أي كلمة وأي جملة، ترجمة فورية على موبايلك.">
+<meta name="theme-color" content="#0a0d14">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="قاموسي">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="brand">
+      <div class="logo" aria-hidden="true"><span>ع</span><i>A</i></div>
+      <div class="brand-txt">
+        <h1>قاموسي</h1>
+        <p class="sub">عربي <span class="arrows">⇄</span> إنجليزي</p>
+      </div>
+    </div>
+    <button id="themeBtn" class="icon-btn" type="button" aria-label="تغيير الوضع">
+      <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path id="themeIcon" d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8Z"/></svg>
+    </button>
+  </header>
+
+  <main>
+    <section class="card input-card">
+      <div class="dirbar" role="group" aria-label="اتجاه الترجمة">
+        <button type="button" class="lang" id="srcLang">عربي</button>
+        <button type="button" class="swap" id="swapBtn" aria-label="تبديل الاتجاه">⇄</button>
+        <button type="button" class="lang" id="dstLang">إنجليزي</button>
+      </div>
+
+      <label class="sr-only" for="input">النص المطلوب ترجمته</label>
+      <textarea id="input" rows="3" placeholder="اكتب كلمة أو جملة…" autocomplete="off" autocapitalize="sentences" spellcheck="false"></textarea>
+
+      <div class="inrow">
+        <span class="counter" id="counter">0</span>
+        <button type="button" class="ghost" id="clearBtn">مسح</button>
+      </div>
+
+      <button type="button" class="primary" id="goBtn">ترجم</button>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="card result-card" id="resultCard" hidden>
+      <div class="rhead">
+        <span class="label">الترجمة</span>
+        <span class="engine" id="engine"></span>
+      </div>
+      <p class="result" id="result" dir="auto"></p>
+      <div class="actions">
+        <button type="button" class="act" id="copyBtn">نسخ</button>
+        <button type="button" class="act" id="speakBtn">سماع</button>
+        <button type="button" class="act" id="favBtn">حفظ</button>
+        <button type="button" class="act" id="useBtn">تبديل</button>
+      </div>
+    </section>
+
+    <section class="section" id="histSec" hidden>
+      <div class="shead">
+        <h2>آخر الترجمة</h2>
+        <button type="button" class="ghost small" id="clearHist">مسح</button>
+      </div>
+      <div class="chips" id="histList"></div>
+    </section>
+
+    <section class="section" id="favSec" hidden>
+      <div class="shead"><h2>المحفوظات</h2></div>
+      <ul class="favs" id="favList"></ul>
+    </section>
+  </main>
+
+  <footer class="foot">ترجمة آلية — محتاجة نت. راجع الكلمة المهمة قبل ما تعتمد عليها.</footer>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
