@@ -58,6 +58,15 @@
 
   function setStatus(msg) {
     el.status.textContent = msg || '';
+    el.status.classList.remove('info');
+  }
+
+  function setInfo(msg) {
+    el.status.textContent = msg || '';
+    el.status.classList.add('info');
+    setTimeout(function () {
+      if (el.status.textContent === msg) { el.status.textContent = ''; el.status.classList.remove('info'); }
+    }, 4500);
   }
 
   function setBusy(on) {
@@ -354,14 +363,24 @@
 
   function speak() {
     var txt = el.result.textContent;
-    if (!txt || !('speechSynthesis' in window)) return;
+    if (!txt) return;
+    if (!('speechSynthesis' in window)) {
+      setInfo('المتصفح ده مش بيدعم الصوت.');
+      return;
+    }
     var lang = dir.to;
+    var voices = speechSynthesis.getVoices() || [];
+    var match = voices.filter(function (v) { return (v.lang || '').toLowerCase().indexOf(lang) === 0; })[0];
+    if (!match && voices.length) {
+      setInfo(lang === 'ar'
+        ? 'مفيش صوت عربي متسطب على الجهاز، فمش هينفع يقراها.'
+        : 'مفيش صوت إنجليزي متسطب على الجهاز.');
+      return;
+    }
     speechSynthesis.cancel();
     var u = new SpeechSynthesisUtterance(txt);
     u.lang = lang === 'ar' ? 'ar-EG' : 'en-US';
     u.rate = 0.95;
-    var voices = speechSynthesis.getVoices() || [];
-    var match = voices.filter(function (v) { return (v.lang || '').toLowerCase().indexOf(lang) === 0; })[0];
     if (match) u.voice = match;
     speechSynthesis.speak(u);
     el.speak.classList.add('done');
