@@ -552,6 +552,16 @@
       var settled = false;
       var watch = null;
 
+      // Loading a new source resets playbackRate to defaultPlaybackRate,
+      // so the rate has to be re-applied after every load.
+      function applyRate() {
+        try {
+          a.defaultPlaybackRate = rate;
+          a.playbackRate = rate;
+          a.preservesPitch = true;
+        } catch (e) {}
+      }
+
       function finish(ok, err) {
         if (settled) return;
         settled = true;
@@ -559,11 +569,14 @@
         a.removeEventListener('ended', onEnd);
         a.removeEventListener('error', onError);
         a.removeEventListener('playing', onPlaying);
+        a.removeEventListener('loadedmetadata', applyRate);
+        a.removeEventListener('canplay', applyRate);
         if (ok) resolve(); else reject(err || new Error('audio'));
       }
       function onEnd() { finish(true); }
       function onError() { finish(false, new Error('audio error')); }
       function onPlaying() {
+        applyRate();
         clearTimeout(watch);
         var dur = isFinite(a.duration) && a.duration > 0 ? a.duration : 20;
         watch = setTimeout(function () { finish(false, new Error('audio stall')); }, (dur / rate + 8) * 1000);
@@ -573,12 +586,16 @@
       a.addEventListener('ended', onEnd);
       a.addEventListener('error', onError);
       a.addEventListener('playing', onPlaying);
+      a.addEventListener('loadedmetadata', applyRate);
+      a.addEventListener('canplay', applyRate);
 
       try { a.pause(); } catch (e) {}
-      a.playbackRate = rate;
+      a.defaultPlaybackRate = rate;
       a.src = url;
+      applyRate();
 
       var p = a.play();
+      applyRate();
       if (p && typeof p.catch === 'function') {
         p.catch(function (e) { finish(false, e); });
       }
