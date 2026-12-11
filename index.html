@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>قاموسي — عربي وإنجليزي</title>
-<meta name="description" content="قاموس عربي إنجليزي في الاتجاهين: أي كلمة وأي جملة، ترجمة فورية على موبايلك.">
+<meta name="referrer" content="no-referrer">
+<title>قاموسي — ترجمة كل اللغات</title>
+<meta name="description" content="قاموس متعدد اللغات: عربي وإنجليزي وألماني وفرنساوي وأكتر من ٢٠ لغة، أي كلمة وأي جملة، بالصوت.">
 <meta name="theme-color" content="#0a0d14">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -15,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=2">
+<link rel="stylesheet" href="styles.css?v=3">
 </head>
 <body>
 <div class="wrap">
@@ -25,7 +26,7 @@
       <div class="logo" aria-hidden="true"><span>ع</span><i>A</i></div>
       <div class="brand-txt">
         <h1>قاموسي</h1>
-        <p class="sub">عربي <span class="arrows">⇄</span> إنجليزي</p>
+        <p class="sub">ترجمة فورية <span class="arrows">⇄</span> أكتر من ٢٠ لغة</p>
       </div>
     </div>
     <button id="themeBtn" class="icon-btn" type="button" aria-label="تغيير الوضع">
@@ -36,9 +37,9 @@
   <main>
     <section class="card input-card">
       <div class="dirbar" role="group" aria-label="اتجاه الترجمة">
-        <button type="button" class="lang" id="srcLang">عربي</button>
+        <button type="button" class="lang" id="srcLang" aria-haspopup="dialog">تلقائي</button>
         <button type="button" class="swap" id="swapBtn" aria-label="تبديل الاتجاه">⇄</button>
-        <button type="button" class="lang" id="dstLang">إنجليزي</button>
+        <button type="button" class="lang on" id="dstLang" aria-haspopup="dialog">إنجليزي</button>
       </div>
 
       <label class="sr-only" for="input">النص المطلوب ترجمته</label>
@@ -61,7 +62,7 @@
       <p class="result" id="result" dir="auto"></p>
       <div class="actions">
         <button type="button" class="act" id="copyBtn">نسخ</button>
-        <button type="button" class="act" id="speakBtn">سماع</button>
+        <button type="button" class="act" id="speakBtn" data-speed="normal">سماع</button>
         <button type="button" class="act" id="favBtn">حفظ</button>
         <button type="button" class="act" id="useBtn">تبديل</button>
       </div>
@@ -81,8 +82,20 @@
     </section>
   </main>
 
-  <footer class="foot">ترجمة آلية — محتاجة نت. راجع الكلمة المهمة قبل ما تعتمد عليها.</footer>
+  <footer class="foot">ترجمة آلية — محتاجة نت. الصوت بييجي جاهز من السيرفر، مش محتاج صوت متسطب على الموبايل. راجع الكلمة المهمة قبل ما تعتمد عليها.</footer>
 </div>
-<script src="app.js?v=2"></script>
+
+<div class="sheet-wrap" id="sheetWrap" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="sheet-head">
+      <h2 id="sheetTitle">اختار اللغة</h2>
+      <button type="button" class="icon-btn" id="sheetClose" aria-label="قفل">✕</button>
+    </div>
+    <input type="search" class="sheet-search" id="sheetSearch" placeholder="دور على اللغة…" autocomplete="off" spellcheck="false">
+    <div class="sheet-list" id="sheetList"></div>
+  </div>
+</div>
+
+<script src="app.js?v=3"></script>
 </body>
 </html>
